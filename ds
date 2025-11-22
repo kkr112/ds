@@ -1,0 +1,146 @@
+1.
+/* polynomial_add_1d.c */
+#include <stdio.h>
+#include <stdlib.h>
+
+Void addPolynomials(int *A, int degA, int *B, int degB) {
+    Int deg = degA > degB ? degA : degB;
+    Int *C = (int*)calloc(deg+1, sizeof(int));
+    For(int i=0;i<=degA;i++) C[i] += A[i];
+    For(int i=0;i<=degB;i++) C[i] += B[i];
+    Printf(“Resultant polynomial coefficients (from degree 0 to %d):\n”, deg);
+    For(int i=0;i<=deg;i++) printf(“%d “, C[i]);
+    Printf(“\n”);
+    Free(C);
+}
+
+Int main() {
+    Int degA = 3; // example: 3x^3 + 0x^2 + 2x + 1 -> coeffs [1,2,0,3]
+    Int A[] = {1,2,0,3};
+    Int degB = 2; // example: 5x^2 + 4 -> [4,0,5]
+    Int B[] = {4,0,5};
+    addPolynomials(A, degA, B, degB);
+    return 0;
+}
+2.
+/* polynomial_sub_1d.c */
+#include <stdio.h>
+#include <stdlib.h>
+
+void subtractPolynomials(int *A, int degA, int *B, int degB) {
+    int deg = degA > degB ? degA : degB;
+    int *C = (int*)calloc(deg+1, sizeof(int));
+    for(int i=0;i<=degA;i++) C[i] += A[i];
+    for(int i=0;i<=degB;i++) C[i] -= B[i];
+    printf("Resultant polynomial coefficients (A - B):\n");
+    for(int i=0;i<=deg;i++) printf("%d ", C[i]);
+    printf("\n");
+    free(C);
+}
+
+int main() {
+    int A[] = {1,2,0,3}; int degA=3;
+    int B[] = {4,0,5};   int degB=2;
+    subtractPolynomials(A, degA, B, degB);
+    return 0;
+}
+3.
+/* polynomial_mul_1d.c */
+#include <stdio.h>
+#include <stdlib.h>
+
+Void multiplyPolynomials(int *A, int degA, int *B, int degB) {
+    Int deg = degA + degB;
+    Int *C = (int*)calloc(deg+1, sizeof(int));
+    For(int i=0;i<=degA;i++)
+        For(int j=0;j<=degB;j++)
+            C[i+j] += A[i] * B[j];
+    Printf(“Resultant polynomial coefficients (product):\n”);
+    For(int i=0;i<=deg;i++) printf(“%d “, C[i]);
+    Printf(“\n”);
+    Free(C);
+}
+
+Int main() {
+    Int A[] = {1,2,0,3}; int degA=3;
+    Int B[] = {4,0,5};   int degB=2;
+    multiplyPolynomials(A, degA, B, degB);
+    return 0;
+}
+4.
+/* polynomial_add_2d.c */
+#include <stdio.h>
+#include <stdlib.h>
+
+/* Each polynomial represented as array of pairs: poly[n][2] where [i][0]=coeff, [i][1]=exp */
+Void printPoly(int poly[][2], int n) {
+    For(int i=0;i<n;i++){
+        Printf(“%dx^%d “, poly[i][0], poly[i][1]);
+        If(i < n-1) printf(“+ “);
+    }
+    Printf(“\n”);
+}
+
+/* Merge two sorted-by-exponent lists (descending exponent) */
+Void addPoly2D(int poly1[][2], int n1, int poly2[][2], int n2) {
+    Int res[100][2], k=0;
+    Int i=0,j=0;
+    While(i<n1 && j<n2) {
+        If(poly1[i][1] == poly2[j][1]) {
+            Res[k][0] = poly1[i][0] + poly2[j][0];
+            Res[k][1] = poly1[i][1];
+            I++; j++;
+            K++;
+        } else if(poly1[i][1] > poly2[j][1]) {
+            Res[k][0] = poly1[i][0]; res[k][1] = poly1[i][1]; i++; k++;
+        } else {
+            Res[k][0] = poly2[j][0]; res[k][1] = poly2[j][1]; j++; k++;
+        }
+    }
+    While(i<n1) { res[k][0]=poly1[i][0]; res[k][1]=poly1[i][1]; i++; k++; }
+    While(j<n2) { res[k][0]=poly2[j][0]; res[k][1]=poly2[j][1]; j++; k++; }
+
+    Printf(“Sum polynomial: “);
+    For(int t=0;t<k;t++){
+        If(res[t][0] != 0) printf(“%dx^%d “, res[t][0], res[t][1]);
+        If(t<k-1) printf(“+ “);
+    }
+    Printf(“\n”);
+}
+
+Int main() {
+    Int poly1[][2] = {{3,3},{0,2},{2,1},{1,0}}; // 3x^3 + 0x^2 + 2x +1
+    Int poly2[][2] = {{5,2},{4,0}};             // 5x^2 + 4
+    Printf(“Poly1: “); printPoly(poly1,4);
+    Printf(“Poly2: “); printPoly(poly2,2);
+    addPoly2D(poly1,4,poly2,2);
+    return 0;
+}
+5.
+/* transpose.c */
+#include <stdio.h>
+
+Int main() {
+    Int r=3, c=2;
+    Int a[3][2] = {{1,2},{3,4},{5,6}};
+    Int t[2][3];
+
+    For(int i=0;i<r;i++)
+        For(int j=0;j<c;j++)
+            T[j][i] = a[i][j];
+
+    Printf(“Original:\n”);
+    For(int i=0;i<r;i++){
+        For(int j=0;j<c;j++) printf(“%d “, a[i][j]);
+        Printf(“\n”);
+    }
+    Printf(“Transpose:\n”);
+    For(int i=0;i<c;i++){
+        For(int j=0;j<r;j++) printf(“%d “, t[i][j]);
+        Printf(“\n”);
+    }
+    Return 0;
+}
+6.
+
+
